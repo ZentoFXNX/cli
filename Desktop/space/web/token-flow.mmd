@@ -1,0 +1,55 @@
+flowchart TB
+    Demo["Важно: стенд не регистрирует пользователей и не проверяет пароль.<br/>Кнопка «Войти» просит API выпустить тестовую сессию."]
+
+    subgraph ED["1. Обычный JWT с Ed25519"]
+        direction TB
+        EB["Браузер"] -->|"Запросить тестовую сессию"| ES["API Ed25519"]
+        EK["Приватный Ed25519-ключ<br/>только на сервере"] --> ES
+        ES -->|"Создать claims и подписать JWT"| EJ["Полный JWT"]
+        EJ -->|"Set-Cookie"| EC["Одна HttpOnly-cookie"]
+        EC -->|"Запрос к ресурсу + cookie"| EV["API проверяет подпись<br/>публичным Ed25519-ключом"]
+        EPK["Публичный Ed25519-ключ"] --> EV
+        EV --> EA["Подпись и срок верны?<br/>Разрешить доступ"]
+    end
+
+    subgraph MLDSA["2. Полный ML-DSA JWT в cookie chunks"]
+        direction TB
+        PB["Браузер"] -->|"Запросить тестовую сессию"| PS["API ML-DSA"]
+        PK["Приватный ML-DSA-65-ключ<br/>только на сервере"] --> PS
+        PS -->|"Создать claims и подписать JWT"| PJ["Полный JWT с большой подписью"]
+        PJ -->|"Разбить на части"| PC["Несколько HttpOnly-cookie"]
+        PC -->|"Запрос к ресурсу + все части"| PV["API склеивает JWT<br/>и проверяет подпись ML-DSA-65"]
+        PPK["Публичный ML-DSA-65-ключ"] --> PV
+        PV --> PA["Подпись и срок верны?<br/>Разрешить доступ"]
+    end
+
+    subgraph SPLIT["3. Split-token: компактная cookie + Valkey"]
+        direction TB
+        SB["Браузер"] -->|"Создаёт временную DPoP-пару;<br/>отправляет публичную часть"| SS["Split-token API"]
+        SK1["Приватный ML-DSA-65-ключ<br/>только на сервере"] --> SS
+        SS -->|"Подписать PQ-токен"| SPQT["Большой PQ-токен"]
+        SPQT -->|"Сохранить"| SV["Valkey хранит PQ-токен<br/>и состояние сессии"]
+        SPQT -->|"Вычислить хеш-идентификатор"| SH["Хеш PQ-токена"]
+        SK2["Приватный Ed25519-ключ<br/>только на сервере"] --> SS
+        SH --> SS
+        SS -->|"Подписать компактную ссылку"| SCT["Компактный CT"]
+        SCT -->|"Set-Cookie"| SC["HttpOnly-cookie с CT<br/>+ refresh-cookie"]
+        SC -->|"Запрос к ресурсу + DPoP proof"| SVF["API проверяет Ed25519 CT<br/>и DPoP proof"]
+        SVF -->|"Хеш из проверенного CT"| SV
+        SV -->|"Найденный PQ-токен"| SVFY["API проверяет подпись<br/>ML-DSA-65"]
+        SPK["Публичный ML-DSA-65-ключ"] --> SVFY
+        SVFY --> SA["Все проверки прошли?<br/>Разрешить доступ"]
+        SB -. "Приватная DPoP-часть остаётся<br/>в памяти браузера" .-> SD["Ключ привязывает запрос<br/>к клиенту"]
+        SD -. "Подписать proof" .-> SVF
+    end
+
+    classDef client fill:#eaf3ff,stroke:#3973ac,color:#111;
+    classDef server fill:#eef7ea,stroke:#4d8b3a,color:#111;
+    classDef key fill:#fff4d6,stroke:#b58900,color:#111;
+    classDef token fill:#f3e8ff,stroke:#8055a5,color:#111;
+    classDef store fill:#e8f5f5,stroke:#398080,color:#111;
+    class EB,PB,SB,SD client;
+    class ES,PS,SS,EV,PV,SVF server;
+    class EK,EPK,PK,PPK,SK1,SK2,SPK key;
+    class EJ,EC,PJ,PC,SH,SCT,SC,SPQT token;
+    class SV store;

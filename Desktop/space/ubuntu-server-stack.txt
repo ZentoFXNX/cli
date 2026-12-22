@@ -1,0 +1,56 @@
+Ubuntu Server для проекта
+
+Для стенда достаточно Ubuntu Server, Go API и Valkey. Отдельная SQL-база не нужна. Проект рассчитан на Go 1.27 и использует Valkey для хранения состояния сессий.
+
+1. Установить Ubuntu Server 24.04 LTS и обновить систему:
+
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y git curl ca-certificates ufw
+
+2. Установить Go 1.27 или новее.
+
+Сначала можно проверить версию из репозитория Ubuntu:
+
+sudo apt install -y golang-go
+go version
+
+Если версия ниже 1.27, установите подходящую версию с официального сайта Go или через Snap:
+
+Официальная инструкция: https://go.dev/doc/install
+Релизы Go: https://go.dev/dl/
+Snap: https://snapcraft.io/go
+
+sudo apt install -y snapd
+sudo snap install go --classic
+go version
+
+3. Установить Valkey:
+
+sudo apt install -y valkey
+sudo systemctl enable --now valkey
+valkey-cli ping
+
+В ответ ожидается PONG. Инструкция: https://valkey.io/topics/installation/
+
+Оставьте Valkey доступным только локально. Не открывайте порт 6379 в интернет.
+
+4. Настроить reverse proxy.
+
+Поставьте Caddy или Nginx перед API. Для небольшого стенда проще Caddy: он автоматически настраивает HTTPS для домена. Оба одновременно обычно не нужны. Для локальной проверки прокси можно пока не ставить. 
+
+Схема:
+
+Интернет -> HTTPS (Caddy или Nginx) -> Go API на localhost:8080 -> Valkey на localhost:6379
+
+5. Запускать Go-приложение как systemd-сервис и настроить firewall:
+
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+
+Не открывайте порт 8080 наружу, если API доступен через reverse proxy.
+
+Для запуска приложения задайте переменные окружения из README проекта: ключи, ISSUER_TOKEN, PUBLIC_BASE_URL и адрес Valkey.
+
+Важно: проект является прототипом. Endpoint выдачи сессий тестовый и не является полноценной авторизацией. Не выставляйте его в интернет как настоящий Identity Provider без дополнительной разработки и проверки безопасности.

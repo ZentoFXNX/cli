@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor User as Пользователь
+    participant Browser as Браузер
+    participant Auth as Сервер входа
+    participant API as Защищённый API
+
+    User->>Browser: Вводит логин и пароль
+    Browser->>Auth: Отправляет данные входа по HTTPS
+    Auth->>Auth: Проверяет пароль и находит аккаунт
+    Auth->>Auth: Создаёт claims: user id, роли, срок действия
+    Note over Auth: Приватный ключ сервера подписывает JWT<br/>Приватный ключ не отправляется пользователю
+    Auth-->>Browser: Set-Cookie: JWT (HttpOnly, Secure)
+
+    Browser->>API: Запрос к защищённому ресурсу + cookie
+    Note over API: Публичный ключ проверяет подпись<br/>и API проверяет срок действия и claims
+    API-->>Browser: Разрешить доступ или вернуть отказ
+
+    Note over Browser,API: JWT подписан, но не зашифрован.<br/>HTTPS защищает данные при передаче.

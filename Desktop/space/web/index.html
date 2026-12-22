@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Проверка токенов</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main id="login-screen">
+      <form id="login-form">
+        <h1>Проверка токенов</h1>
+        <label for="profile">Формат токена</label>
+        <select id="profile" name="profile">
+          <option value="split">Split-token: ML-DSA + Ed25519 CT + DPoP</option>
+          <option value="ed">Обычный JWT: Ed25519</option>
+          <option value="pq">ML-DSA-65 JWT: cookie chunks</option>
+        </select>
+        <p id="profile-description" class="description"></p>
+        <label for="issuer-token">ISSUER_TOKEN</label>
+        <input id="issuer-token" name="issuer-token" type="password"
+               autocomplete="off" required>
+        <button id="login-button" type="submit">Войти и проверить</button>
+        <p id="error-message" class="error" role="alert" hidden></p>
+      </form>
+    </main>
+    <main id="blank-screen" aria-label="Пустая страница" hidden></main>
+  </body>
+</html>
