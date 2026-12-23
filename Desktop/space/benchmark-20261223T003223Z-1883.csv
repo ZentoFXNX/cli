@@ -1,0 +1,16 @@
+timestamp,project,goos,goarch,cpu_model,logical_cores,ram_bytes,go_version,go_maxprocs,benchmark,iterations,ns_per_op,accounts_per_second,avg_ns_per_account,p50_ns_per_account,worst_ns_per_account,bytes_per_op,allocs_per_op
+"2026-12-23T00:32:24Z","normaltokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,886843,13545,73827,13545,13464,278445,2752,17
+"2026-12-23T00:32:24Z","normaltokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,877815,13702,72983,13702,13506,1282491,2752,17
+"2026-12-23T00:32:24Z","normaltokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,866242,13719,72891,13719,13547,270738,2752,17
+"2026-12-23T00:32:24Z","normaltokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,862305,13789,72524,13789,13589,269696,2752,17
+"2026-12-23T00:32:24Z","normaltokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,864045,13836,72274,13836,13589,1586117,2752,17
+"2026-12-23T00:33:26Z","ptokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,36376,323988,3087,323988,252124,2803624,20208,20
+"2026-12-23T00:33:26Z","ptokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,37419,325393,3073,325393,252249,3050450,20208,20
+"2026-12-23T00:33:26Z","ptokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,36799,326212,3065,326212,252625,3902948,20208,20
+"2026-12-23T00:33:26Z","ptokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,37328,323688,3089,323688,251833,3263825,20208,20
+"2026-12-23T00:33:26Z","ptokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,36768,323002,3096,323002,252165,2832074,20208,20
+"2026-12-23T00:34:42Z","mergetokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,34438,346285,2888,346285,272582,4949983,32087,61
+"2026-12-23T00:34:42Z","mergetokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,34318,347925,2874,347925,273249,9499341,32091,61
+"2026-12-23T00:34:42Z","mergetokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,35313,346031,2890,346031,272083,8983718,32059,61
+"2026-12-23T00:34:42Z","mergetokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,34556,347244,2880,347244,272665,8657592,32083,61
+"2026-12-23T00:34:42Z","mergetokens","linux","arm64","unknown",8,16181186560,"go version go1.27.5 linux/arm64",1,BenchmarkAccountIssue,34544,346656,2885,346656,272439,8980194,32083,61
