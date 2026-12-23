@@ -13,6 +13,12 @@ change those values:
 BENCH_DURATION=10s BENCH_COUNT=5 bash tests/run-benchmarks.sh
 ```
 
+Every run creates a separate CSV file in `tests/results/`. Each row is one
+benchmark repetition and includes the throughput and latency metrics, Go
+version, OS/architecture, CPU model, logical core count, and RAM in bytes. The
+script also prints the host details before running the benchmarks. The CSV is
+ready to load with Python/pandas or matplotlib; no plotting code is included.
+
 The benchmark processes one synthetic account at a time with `GOMAXPROCS=1`
 and `-cpu 1`; it does not use a parallel benchmark loop. The measured operation
 is token/session issuance, not account registration: the projects do not

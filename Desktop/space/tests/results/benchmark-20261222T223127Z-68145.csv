@@ -1,0 +1,4 @@
+timestamp,project,goos,goarch,cpu_model,logical_cores,ram_bytes,go_version,go_maxprocs,benchmark,iterations,ns_per_op,accounts_per_second,avg_ns_per_account,p50_ns_per_account,worst_ns_per_account,bytes_per_op,allocs_per_op
+"2026-12-22T22:31:27Z","normaltokens","darwin","arm64","Apple M4 Pro",12,25769803776,"go version go1.27.5 darwin/arm64",1,BenchmarkAccountIssue,82183,14679,68122,14679,14167,164000,2752,17
+"2026-12-22T22:31:29Z","ptokens","darwin","arm64","Apple M4 Pro",12,25769803776,"go version go1.27.5 darwin/arm64",1,BenchmarkAccountIssue,3962,306534,3262,306534,240583,2721375,20208,20
+"2026-12-22T22:31:30Z","mergetokens","darwin","arm64","Apple M4 Pro",12,25769803776,"go version go1.27.5 darwin/arm64",1,BenchmarkAccountIssue,3606,330082,3030,330082,260417,2071291,31991,61
